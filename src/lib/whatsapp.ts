@@ -15,6 +15,12 @@ export function normalizarCelularWhatsApp(valor: unknown): string | null {
   return null;
 }
 
+/** "573101234567" → "+57 310 1234567" (para mostrar; si no tiene la forma esperada, devuelve "+" y el texto tal cual). */
+export function formatearCelular(numero: string): string {
+  const m = /^57(3\d{2})(\d{7})$/.exec(numero);
+  return m ? `+57 ${m[1]} ${m[2]}` : `+${numero}`;
+}
+
 /** https://wa.me/573101234567?text=Hola%20… (el texto va codificado). */
 export function enlaceWhatsApp(numero: string, texto?: string): string {
   const base = `https://wa.me/${numero}`;

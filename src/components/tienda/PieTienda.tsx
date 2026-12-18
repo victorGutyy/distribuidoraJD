@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { Logo } from "@/components/tienda/Logo";
 import type { ConfigTienda } from "@/lib/tienda/config";
+import { enlaceWhatsApp, formatearCelular } from "@/lib/whatsapp";
 
 /** Pie de página (RF-01): contacto, dirección, horarios y redes. */
 export function PieTienda({ config }: { config: ConfigTienda }) {
   const { empresa } = config;
-  const sinContacto = !empresa.direccion && !empresa.horarios && !config.whatsapp;
+  const sinContacto = !empresa.direccion && !empresa.horarios && !config.whatsapp && !empresa.correo;
   return (
     <footer className="mt-12 border-t bg-ev-negro text-white">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -22,7 +23,25 @@ export function PieTienda({ config }: { config: ConfigTienda }) {
           {empresa.direccion ? <p className="text-white/80">{empresa.direccion}</p> : null}
           {empresa.horarios ? <p className="text-white/80">{empresa.horarios}</p> : null}
           {config.whatsapp ? (
-            <p className="text-white/80">WhatsApp: +{config.whatsapp}</p>
+            <p className="text-white/80">
+              WhatsApp:{" "}
+              <a
+                href={enlaceWhatsApp(config.whatsapp, config.mensajeWhatsApp)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white hover:underline"
+              >
+                {formatearCelular(config.whatsapp)}
+              </a>
+            </p>
+          ) : null}
+          {empresa.correo ? (
+            <p className="break-all text-white/80">
+              Correo:{" "}
+              <a href={`mailto:${empresa.correo}`} className="hover:text-white hover:underline">
+                {empresa.correo}
+              </a>
+            </p>
           ) : null}
           {sinContacto ? (
             <p className="text-white/80">

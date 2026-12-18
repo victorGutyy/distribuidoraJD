@@ -18,6 +18,7 @@ export type ValoresConfigFormulario = {
   empresa: {
     nombre: string;
     nit: string;
+    correo: string;
     direccion: string;
     horarios: string;
     facebook: string;
@@ -54,6 +55,7 @@ export function valoresConfigFormulario(filas: readonly FilaConfigCruda[]): Valo
     empresa: {
       nombre: txt(empresa.nombre) || "EV Distribuidora",
       nit: txt(empresa.nit),
+      correo: txt(empresa.correo),
       direccion: txt(empresa.direccion),
       horarios: txt(empresa.horarios),
       facebook: txt(redes.facebook),

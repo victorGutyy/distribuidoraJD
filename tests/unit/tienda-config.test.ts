@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { leerConfigTienda } from "@/lib/tienda/config";
-import { enlaceWhatsApp, normalizarCelularWhatsApp } from "@/lib/whatsapp";
+import { enlaceWhatsApp, formatearCelular, normalizarCelularWhatsApp } from "@/lib/whatsapp";
 
 describe("normalizarCelularWhatsApp", () => {
   it("deja el número en formato internacional", () => {
@@ -40,13 +40,26 @@ describe("leerConfigTienda", () => {
     expect(c.whatsapp).toBeNull();
     expect(c.pedidoMinimo).toBe(0);
     expect(c.mensajeWhatsApp).toBe("Hola, quiero hacer un pedido");
-    expect(c.empresa).toEqual({ nombre: "EV Distribuidora", direccion: null, horarios: null, redes: [] });
+    expect(c.empresa).toEqual({ nombre: "EV Distribuidora", correo: null, direccion: null, horarios: null, redes: [] });
   });
 
   it("sin ninguna fila tampoco falla", () => {
     const c = leerConfigTienda([]);
     expect(c.empresa.nombre).toBe("EV Distribuidora");
     expect(c.mensajeBarra).toBeNull();
+  });
+
+  it("formatearCelular separa el indicativo y el operador para mostrarlo", () => {
+    expect(formatearCelular("573101234567")).toBe("+57 310 1234567");
+    expect(formatearCelular("123")).toBe("+123");
+  });
+
+  it("solo muestra un correo con forma válida", () => {
+    const con = (correo: unknown) => leerConfigTienda([{ clave: "empresa", valor: { correo } }]).empresa.correo;
+    expect(con(" hola@ev.com ")).toBe("hola@ev.com");
+    expect(con("no es un correo")).toBeNull();
+    expect(con(42)).toBeNull();
+    expect(con("")).toBeNull();
   });
 
   it("solo acepta redes con https", () => {

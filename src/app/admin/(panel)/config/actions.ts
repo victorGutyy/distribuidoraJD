@@ -81,7 +81,7 @@ export async function guardarEntrega(_previo: EstadoFormulario, formData: FormDa
 export async function guardarEmpresa(_previo: EstadoFormulario, formData: FormData): Promise<EstadoFormulario> {
   return guardarGrupo(
     formData,
-    ["nombre", "nit", "direccion", "horarios", "facebook", "instagram", "tiktok"],
+    ["nombre", "nit", "correo", "direccion", "horarios", "facebook", "instagram", "tiktok"],
     empresaSchema,
     (d) => ({ empresa: empresaParaGuardar(d) }),
   );

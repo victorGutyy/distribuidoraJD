@@ -132,6 +132,7 @@ export function FormularioEmpresa({ v }: { v: ValoresConfigFormulario }) {
     <Tarjeta titulo="Datos de la empresa" descripcion="Se muestran en el pie de página de la tienda." estado={estado} pendiente={pendiente} accion={accion}>
       <Campo id="nombre" nombre="nombre" etiqueta="Nombre" defaultValue={val("nombre", e.nombre)} errores={estado.errores?.nombre} />
       <Campo id="nit" nombre="nit" etiqueta="NIT (opcional)" defaultValue={val("nit", e.nit)} errores={estado.errores?.nit} />
+      <Campo id="correo" nombre="correo" etiqueta="Correo de contacto (opcional)" inputMode="email" defaultValue={val("correo", e.correo)} errores={estado.errores?.correo} ayuda="Se muestra al público en el pie de página y en «Contáctanos». No es el correo que recibe los avisos de pedidos." />
       <Campo id="direccion" nombre="direccion" etiqueta="Dirección (opcional)" defaultValue={val("direccion", e.direccion)} errores={estado.errores?.direccion} />
       <Campo id="horarios" nombre="horarios" etiqueta="Horarios de atención (opcional)" defaultValue={val("horarios", e.horarios)} errores={estado.errores?.horarios} ayuda="Ejemplo: Lunes a sábado, 7:00 a. m. a 5:00 p. m." />
       <Campo id="facebook" nombre="facebook" etiqueta="Facebook (enlace, opcional)" defaultValue={val("facebook", e.facebook)} errores={estado.errores?.facebook} />

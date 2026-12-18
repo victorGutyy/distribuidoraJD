@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default async function Contactanos() {
   const { empresa, whatsapp, mensajeWhatsApp } = await obtenerConfigTienda();
-  const hayDatos = whatsapp || empresa.direccion || empresa.horarios || empresa.redes.length > 0;
+  const hayDatos = whatsapp || empresa.correo || empresa.direccion || empresa.horarios || empresa.redes.length > 0;
   return (
     <PaginaInformativa titulo="Contáctanos">
       <p>Escríbenos y te ayudamos con tu pedido, precios o cualquier duda.</p>
@@ -23,6 +23,14 @@ export default async function Contactanos() {
             className="inline-flex h-11 items-center rounded-lg bg-ev-azul px-6 text-sm font-semibold text-white"
           >
             Escribir por WhatsApp
+          </a>
+        </p>
+      ) : null}
+      {empresa.correo ? (
+        <p className="break-all">
+          <span className="font-semibold">Correo: </span>
+          <a href={`mailto:${empresa.correo}`} className="underline">
+            {empresa.correo}
           </a>
         </p>
       ) : null}

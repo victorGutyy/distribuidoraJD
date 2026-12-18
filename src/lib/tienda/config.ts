@@ -22,6 +22,8 @@ export type ConfigTienda = {
   diasNoHabiles: string[];
   empresa: {
     nombre: string;
+    /** Correo de contacto que se muestra en los pies de página y en «Contáctanos». */
+    correo: string | null;
     direccion: string | null;
     horarios: string | null;
     redes: { nombre: string; url: string }[];
@@ -38,6 +40,12 @@ const entero = (v: unknown): number =>
 
 const horaValida = (v: unknown): string | null =>
   typeof v === "string" && /^([01]?\d|2[0-3]):[0-5]\d$/.test(v.trim()) ? v.trim() : null;
+
+/** Solo se pinta un correo con forma válida (se usa en un enlace mailto:). */
+const correoValido = (v: unknown): string | null => {
+  const t = texto(v);
+  return t !== null && /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/.test(t) ? t : null;
+};
 
 /** Porcentaje entero de 1 a 99; cualquier otra cosa = 0 (descuento apagado). */
 const porcentaje = (v: unknown): number =>
@@ -68,6 +76,7 @@ export function leerConfigTienda(filas: readonly FilaConfig[]): ConfigTienda {
       : [],
     empresa: {
       nombre: texto(empresa.nombre) ?? "EV Distribuidora",
+      correo: correoValido(empresa.correo),
       direccion: texto(empresa.direccion),
       horarios: texto(empresa.horarios),
       // Solo enlaces https: nunca se pinta un javascript: ni un texto cualquiera.

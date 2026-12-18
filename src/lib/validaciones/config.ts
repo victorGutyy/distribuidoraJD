@@ -122,9 +122,18 @@ const redSocial = z
   .refine((v) => v === "" || enlaceSeguro(v)?.startsWith("https://"), "Escribe un enlace que empiece por https://")
   .transform((v) => (v === "" ? null : (enlaceSeguro(v) as string)));
 
+/** Correo de contacto: vacío = sin correo; si no, un correo con forma válida. */
+const correoOpcional = z
+  .string()
+  .trim()
+  .max(120, "Máximo 120 caracteres")
+  .refine((v) => v === "" || /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/.test(v), "Escribe un correo válido (nombre@dominio.com)")
+  .transform((v) => (v === "" ? null : v.toLowerCase()));
+
 export const empresaSchema = z.object({
   nombre: z.string().trim().min(1, "Escribe el nombre de la empresa").max(80, "Máximo 80 caracteres"),
   nit: textoOpcional(20),
+  correo: correoOpcional,
   direccion: textoOpcional(150),
   horarios: textoOpcional(150),
   facebook: redSocial,
@@ -138,5 +147,5 @@ export function empresaParaGuardar(v: z.output<typeof empresaSchema>) {
   if (v.facebook) redes.facebook = v.facebook;
   if (v.instagram) redes.instagram = v.instagram;
   if (v.tiktok) redes.tiktok = v.tiktok;
-  return { nombre: v.nombre, nit: v.nit, direccion: v.direccion, horarios: v.horarios, redes };
+  return { nombre: v.nombre, nit: v.nit, correo: v.correo, direccion: v.direccion, horarios: v.horarios, redes };
 }

@@ -101,28 +101,37 @@ describe("entregaSchema y días no hábiles", () => {
 describe("empresaSchema", () => {
   it("guarda solo las redes con https y vacíos como null", () => {
     const r = empresaSchema.safeParse({
-      nombre: " EV Distribuidora ", nit: "", direccion: "Cra 1", horarios: "",
+      nombre: " EV Distribuidora ", nit: "", correo: " Ventas@Ejemplo.com ", direccion: "Cra 1", horarios: "",
       facebook: "https://facebook.com/ev", instagram: "", tiktok: "",
     });
     expect(r.success).toBe(true);
     if (r.success) {
       expect(empresaParaGuardar(r.data)).toEqual({
-        nombre: "EV Distribuidora", nit: null, direccion: "Cra 1", horarios: null,
+        nombre: "EV Distribuidora", nit: null, correo: "ventas@ejemplo.com", direccion: "Cra 1", horarios: null,
         redes: { facebook: "https://facebook.com/ev" },
       });
     }
   });
 
-  it("rechaza redes sin https y nombre vacío", () => {
+  it("el correo es opcional, pero si se escribe debe tener forma de correo", () => {
     const base = { nombre: "EV", nit: "", direccion: "", horarios: "", facebook: "", instagram: "", tiktok: "" };
+    const vacio = empresaSchema.parse({ ...base, correo: "" });
+    expect(empresaParaGuardar(vacio).correo).toBeNull();
+    for (const malo of ["sin-arroba", "a@b", "a b@c.com", "<x@y.com>"]) {
+      expect(empresaSchema.safeParse({ ...base, correo: malo }).success).toBe(false);
+    }
+  });
+
+  it("rechaza redes sin https y nombre vacío", () => {
+    const base = { nombre: "EV", nit: "", correo: "", direccion: "", horarios: "", facebook: "", instagram: "", tiktok: "" };
     expect(empresaSchema.safeParse({ ...base, instagram: "http://insta.com/ev" }).success).toBe(false);
     expect(empresaSchema.safeParse({ ...base, tiktok: "javascript:alert(1)" }).success).toBe(false);
     expect(empresaSchema.safeParse({ ...base, nombre: " " }).success).toBe(false);
   });
 
   it("lo guardado lo lee bien la tienda (ida y vuelta)", () => {
-    const r = empresaSchema.parse({ nombre: "EV", nit: "900", direccion: "Calle 1", horarios: "L-S", facebook: "https://f.com/ev", instagram: "", tiktok: "" });
+    const r = empresaSchema.parse({ nombre: "EV", nit: "900", correo: "hola@ev.com", direccion: "Calle 1", horarios: "L-S", facebook: "https://f.com/ev", instagram: "", tiktok: "" });
     const c = leerConfigTienda([{ clave: "empresa", valor: empresaParaGuardar(r) }]);
-    expect(c.empresa).toEqual({ nombre: "EV", direccion: "Calle 1", horarios: "L-S", redes: [{ nombre: "facebook", url: "https://f.com/ev" }] });
+    expect(c.empresa).toEqual({ nombre: "EV", correo: "hola@ev.com", direccion: "Calle 1", horarios: "L-S", redes: [{ nombre: "facebook", url: "https://f.com/ev" }] });
   });
 });
